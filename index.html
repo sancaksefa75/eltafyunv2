@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Meyve Bulmaca Oyunu - Online</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Meyve Bulmaca Oyunu</h1>
+
+        <!-- Mod Seçimi -->
+        <div class="mode-selection" id="modeSelection">
+            <h2>Meyve Bulmaca Oyunu</h2>
+            <p style="color: #666; margin: 10px 0;">Joker Sistemi & AI ile!</p>
+
+            <div class="game-modes">
+                <button onclick="startGame('local')" class="mode-btn">
+                    <span class="mode-icon">👥</span>
+                    <span class="mode-text">2 Oyuncu</span>
+                </button>
+                <button onclick="startGame('ai')" class="mode-btn">
+                    <span class="mode-icon">🤖</span>
+                    <span class="mode-text">Bilgisayara Karşı</span>
+                </button>
+            </div>
+
+            <!-- Oyuncu İsimlerini Ayarlama -->
+            <div class="player-names" id="playerNameInputs">
+                <div class="name-input-group">
+                    <label for="player1Name">Oyuncu 1:</label>
+                    <input type="text" id="player1Name" value="Oyuncu 1" maxlength="15">
+                </div>
+                <div class="name-input-group" id="player2Input">
+                    <label for="player2Name">Oyuncu 2:</label>
+                    <input type="text" id="player2Name" value="Oyuncu 2" maxlength="15">
+                </div>
+            </div>
+
+            <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 8px; font-size: 0.9em;">
+                <strong>🎭 Joker Sistemi:</strong> Her 5 kutuda 1 joker var!<br>
+                <strong>🤖 AI:</strong> Bilgisayar akıllı hamleler yapıyor!
+            </div>
+        </div>
+
+
+        <!-- Oyun Alanı -->
+        <div class="game-area" id="gameArea" style="display: none;">
+            <!-- Oyuncu Bilgileri -->
+            <div class="players-info">
+                <div class="player-card" id="player1">
+                    <h3>Oyuncu 1</h3>
+                    <div class="score">Skor: <span id="score1">0</span></div>
+                    <div class="sets">Set Sayısı: <span id="sets1">0</span></div>
+                    <div class="collected-fruits" id="collected1"></div>
+                </div>
+                <div class="player-card" id="player2">
+                    <h3 id="player2Name">Oyuncu 2</h3>
+                    <div class="score">Skor: <span id="score2">0</span></div>
+                    <div class="sets">Set Sayısı: <span id="sets2">0</span></div>
+                    <div class="collected-fruits" id="collected2"></div>
+                </div>
+            </div>
+
+            <!-- Sıra Göstergesi -->
+            <div class="turn-indicator">
+                <h3>Sıra: <span id="currentPlayer">Oyuncu 1</span></h3>
+            </div>
+
+            <!-- Oyun Tahtası -->
+            <div class="game-board" id="gameBoard">
+                <!-- Kutular JavaScript ile oluşturulacak -->
+            </div>
+
+            <!-- Kontrol Butonları -->
+            <div class="controls">
+                <button onclick="resetGame()">Yeni Oyun</button>
+                <button onclick="showModeSelection()">Mod Seçimine Dön</button>
+            </div>
+
+            <!-- Oyun Sonu Mesajı -->
+            <div class="game-over" id="gameOver" style="display: none;">
+                <h2 id="winnerMessage"></h2>
+                <button onclick="resetGame()">Tekrar Oyna</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
